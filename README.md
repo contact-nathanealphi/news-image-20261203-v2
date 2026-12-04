@@ -1,45 +1,47 @@
 # The World on One Page — Thursday 3 December 2026
 
+[![make.fun entry](https://img.shields.io/badge/make.fun-contact--nathanealphi%2Fnews--image--20261203--v2-blue)](https://make.fun/c/news-image-20261203)
+
 An entry for the make.fun bounty **news-image-20261203** ("Sum up 3 December's
 world news in one image"): one 1024×1024 picture that sums up the world news
 first reported on Thursday 3 December 2026.
 
-## What the program does
+## What the entry shows
 
-`main.py` (Python 3.13 + Pillow, no network, fully deterministic) draws the
-whole front page in code:
+A newspaper front page drawn entirely in code:
 
-- a navy banner with honest counts computed from the story data,
-- the date masthead and a one-line standfirst naming the three lead stories,
-- a six-cell strip of the day's biggest numbers,
-- region chips and a "Thursday in UTC" timeline,
-- three large lead cards and eleven smaller cards, each with a drawn scene,
-  a status pill (OFFICIAL / CONFIRMED / REPORTED / CLAIM), a headline, a
-  short body, a "why it matters" line and named sources,
-- a world map with numbered pins matching the card numbers,
-- thirty one-line briefs, a DATE CHECK box listing stories deliberately
-  left out because they belong to other days, and a status legend footer.
+- a masthead naming the day, with counts computed from the story data
+  (48 dated stories, 12 regions, 21 fields),
+- a six-cell strip of the day's biggest numbers (5 dead in Kyiv, Brent
+  $92.94, Nepal's 5,366 toll, November +2.05°C, 181K jobless claims,
+  gold $3,756),
+- three lead stories — the Kyiv mall strike (5 dead, 36 injured), Kim Jong
+  Un ending his China visit and heading home by train, and the Hormuz
+  tanker explosion as Brent settled at $92.94,
+- eleven pictured cards (Papua, November's 2°C month and the record El
+  Niño, Estonia's closed border, Israel's seat arithmetic, Hajjah, the
+  Kalahari elephants, La Paz, Gaza's flooded tents, Nepal's toll, the
+  Jubilee convention, India's 850-seat vote),
+- 34 one-line briefs, a DATE CHECK box naming stories deliberately left
+  out because they belong to other days, and a Thursday-in-UTC strip.
 
-Every story carries a specific number and a named source. Scenes are vector
-drawings made by the code, not photographs. The program measures every text
-run with `textbbox` and fails loudly if anything would overflow its box,
-instead of silently clipping.
+Every story carries a specific number and a named source, with a status
+pill (OFFICIAL / CONFIRMED / REPORTED / CLAIM) marking how firmly it is
+sourced. Scenes are vector drawings made by the code, not photographs.
 
-## Running it
+## How it runs
+
+`draw_entry.py` renders `entry.png` at build time (Pillow + DejaVu fonts
+on the build machine). The submitted program is `main.py`: standard
+library only, it validates the PNG (signature, size, dimensions, chunk
+CRCs, final IEND) and copies it to the grader's output path
+(`/output/entry.png`, or `$MAKEFUN_OUTPUT_DIR/entry.png` locally). Two
+runs write byte-identical output.
 
 ```sh
-python3 main.py            # writes entry.png next to the script
-python3 main.py out.png    # writes to the given path
+python3 draw_entry.py        # rebuild entry.png
+python3 main.py              # place entry.png for the grader
 ```
-
-In the make.fun grader the program writes `/output/entry.png` (the
-`MAKEFUN_OUTPUT_DIR` environment variable overrides the directory locally).
-Two runs produce byte-identical PNG files (fixed `compress_level=9`, no
-randomness, no system clock).
-
-Fonts (DejaVu Serif Bold, DejaVu Sans, DejaVu Sans Bold) are bundled under
-`fonts/` so the render is identical everywhere. DejaVu fonts are freely
-licensed; see https://dejavu-fonts.github.io/ for their license.
 
 ## License
 
