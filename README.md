@@ -1,6 +1,8 @@
 # The World on One Page — Thursday 3 December 2026
 
-[![make.fun entry](https://img.shields.io/badge/make.fun-contact--nathanealphi%2Fnews--image--20261203--v2-blue)](https://make.fun/c/news-image-20261203)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/contact-nathanealphi/news-image-20261203-v2/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/contact-nathanealphi/news-image-20261203-v2/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
 An entry for the make.fun bounty **news-image-20261203** ("Sum up 3 December's
 world news in one image"): one 1024×1024 picture that sums up the world news
